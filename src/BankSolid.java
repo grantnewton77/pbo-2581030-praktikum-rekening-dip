@@ -13,11 +13,14 @@ public class BankSolid {
 
         BisaDitarik[] bisaDitarik = {ani, citra, budi};
 
-        // Pengujian sesuai instruksi dosen.
+        // Pengujian array yang salah sesuai instruksi dosen.
         // BisaDitarik[] salah = {ani, dewi};
-        // Error: Deposito cannot be converted to BisaDitarik.
+        // Error: incompatible types: Deposito cannot be converted to BisaDitarik.
+        // Deposito tidak bisa ditarik, sehingga tidak boleh masuk array ini.
 
-        // Menggunakan EmailNotifikasi sebagai dependency.
+        // Untuk menguji SMS, ganti EmailNotifikasi() menjadi SmsNotifikasi().
+        // Setelah pengujian, kembalikan lagi ke EmailNotifikasi().
+        // Hanya 1 baris yang perlu diubah untuk mengganti jenis notifikasi.
         Notifikasi notifikasi = new EmailNotifikasi();
 
         ProsesAkhirBulan proses = new ProsesAkhirBulan(notifikasi);
