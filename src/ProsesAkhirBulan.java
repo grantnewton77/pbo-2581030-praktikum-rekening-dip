@@ -1,13 +1,23 @@
 
 public class ProsesAkhirBulan {
 
+    // Dependency Injection melalui constructor.
+    // ProsesAkhirBulan bergantung pada interface Notifikasi,
+    // bukan langsung pada EmailNotifikasi atau SmsNotifikasi.
+    private final Notifikasi notifikasi;
+
+    public ProsesAkhirBulan(Notifikasi notifikasi) {
+        this.notifikasi = notifikasi;
+    }
+
     public void potongBiayaAdmin(Rekening[] semua) {
         for (Rekening r : semua) {
             int biaya = r.potongBiayaAdmin();
 
-            System.out.printf("%s biaya admin  : %s%n",
+            notifikasi.kirim(
                     r.getNomor(),
-                    Rekening.formatRupiah(biaya));
+                    "biaya admin " + Rekening.formatRupiah(biaya)
+            );
         }
     }
 
@@ -15,23 +25,25 @@ public class ProsesAkhirBulan {
         for (BerBunga b : berbunga) {
             int bunga = b.tambahBunga();
 
-            System.out.printf("%s bunga        : %s%n",
+            notifikasi.kirim(
                     b.getNomor(),
-                    Rekening.formatRupiah(bunga));
+                    "bunga " + Rekening.formatRupiah(bunga)
+            );
         }
     }
 
-    // Autodebet hanya menerima rekening yang memiliki
-    // kemampuan BisaDitarik, bukan semua jenis Rekening.
     public void autodebet(BisaDitarik[] bisaDitarik, int jumlah) {
         for (BisaDitarik r : bisaDitarik) {
+
             String hasil = r.tarik(jumlah)
-                    ? Rekening.formatRupiah(jumlah)
+                    ? Rekening.formatRupiah(jumlah) + " berhasil"
                     : "gagal";
 
-            System.out.printf("%s autodebet    : %s%n",
-                    r.getNomor(), hasil);
+            notifikasi.kirim(
+                    r.getNomor(),
+                    "autodebet " + Rekening.formatRupiah(jumlah)
+                            + " " + hasil
+            );
         }
     }
 }
-

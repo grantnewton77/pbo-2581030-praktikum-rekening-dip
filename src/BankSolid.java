@@ -11,16 +11,16 @@ public class BankSolid {
 
         BerBunga[] berbunga = {ani, citra, dewi};
 
-        // Hanya rekening yang bisa ditarik yang masuk array ini.
         BisaDitarik[] bisaDitarik = {ani, citra, budi};
 
         // Pengujian sesuai instruksi dosen.
-        // Baris berikut sengaja tidak diaktifkan karena akan error:
         // BisaDitarik[] salah = {ani, dewi};
-        // Error: incompatible types: Deposito cannot be converted to BisaDitarik.
-        // Deposito memang tidak bisa ditarik sehingga tidak boleh masuk array ini.
+        // Error: Deposito cannot be converted to BisaDitarik.
 
-        ProsesAkhirBulan proses = new ProsesAkhirBulan();
+        // Menggunakan EmailNotifikasi sebagai dependency.
+        Notifikasi notifikasi = new EmailNotifikasi();
+
+        ProsesAkhirBulan proses = new ProsesAkhirBulan(notifikasi);
         LaporanBank laporan = new LaporanBank();
 
         laporan.cetakDaftar("========== REKENING AWAL ==========", semua);
@@ -38,4 +38,3 @@ public class BankSolid {
         laporan.cetakTotal(semua);
     }
 }
-
